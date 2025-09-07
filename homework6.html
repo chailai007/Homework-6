@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John - Creative Technologist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/your-fontawesome-kit.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <style>
+    :root {
+      --primary-red: #ff6464;
+      --secondary-blue: #00a8cc;
+      --dark-color: #21243d;
+      --light-color: #8695a4;
+      --bg-light-blue: #edf7fa;
+      --white-color: #ffffff;
+      --border-color: #e0e0e0;
+    }
+
+    body {
+      font-family: "Heebo", sans-serif;
+      margin: 0;
+      color: var(--dark-color);
+      background-color: var(--white-color);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* --- Header --- */
+    .main-header {
+      padding: 20px 0;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 30px;
+    }
+
+    .main-nav a {
+      color: var(--dark-color);
+      font-weight: 500;
+      font-size: 20px;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 100px;
+      padding: 70px 0;
+    }
+
+    .hero-text {
+      flex: 2; /* Takes more space */
+    }
+
+    .hero-text h1 {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .hero-text p {
+      margin-bottom: 30px;
+    }
+
+    .btn-resume {
+      background-color: var(--primary-red);
+      color: var(--white-color);
+      padding: 12px 25px;
+      font-weight: 500;
+      border-radius: 2px;
+    }
+
+    .hero-image {
+      flex: 1;
+    }
+
+    .hero-image img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: -10px 10px 0px var(--bg-light-blue);
+    }
+
+    /* --- Recent Posts Section --- */
+    .recent-posts {
+      background-color: var(--bg-light-blue);
+      padding: 25px 0 35px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      font-weight: 400; /* Regular weight */
+    }
+
+    .view-all {
+      color: var(--secondary-blue);
+    }
+
+    .posts-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .post-card {
+      background-color: var(--white-color);
+      padding: 25px;
+      border-radius: 4px;
+    }
+
+    .post-card h3 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .post-meta {
+      margin-bottom: 15px;
+    }
+
+    .post-meta span {
+      margin-right: 10px;
+    }
+
+    .featured-works {
+      padding: 30px 0;
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .work-item:last-child {
+      border-bottom: none;
+    }
+
+    .work-item img {
+      width: 246px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .work-item h3 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .year-badge {
+      background-color: #142850;
+      color: var(--white-color);
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 16px;
+    }
+
+    .category {
+      color: var(--light-color);
+      font-size: 20px;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 50px 0;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    .social-icons a {
+      color: var(--dark-color);
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+        padding: 30px 0;
+      }
+
+      .posts-container {
+        grid-template-columns: 1fr; /* Stack posts */
+      }
+
+      .section-header {
+        justify-content: center;
+      }
+      .section-header .view-all {
+        display: none; /* Hide 'View all' on mobile */
+      }
+
+      .work-item {
+        flex-direction: column;
+      }
+
+      .work-item img {
+        width: 100%;
+        height: auto;
+      }
+
+      h1 {
+        font-size: 32px !important;
+      }
+      h3 {
+        font-size: 24px !important;
+      }
+    }
+  </style>
+  <body>
+    <main class="container">
+      <header class="main-header">
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#" style="font-weight: bold">Works</a></li>
+            <li><a href="#" style="font-weight: bold">Blog</a></li>
+            <li><a href="#" style="font-weight: bold">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Hi, I am John, <br />Creative Technologist</h1>
+          <p>
+            Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet
+            sint. Velit officia consequat duis enim velit mollit. Exercitation
+            veniam consequat sunt nostrud amet.
+          </p>
+          <a href="#" class="btn-resume">Download Resume</a>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://kroobannok.com/news_pic/p50229430852.jpg"
+            alt="Portrait of John"
+          />
+        </div>
+      </section>
+
+      <section class="recent-posts">
+        <div class="section-header">
+          <h2>Recent posts</h2>
+          <a href="#" class="view-all">View all</a>
+        </div>
+        <div class="posts-container">
+          <article class="post-card">
+            <h3>Making a design system from scratch</h3>
+            <div class="post-meta">
+              <span>12 Feb 2020</span> | <span>Design, Pattern</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </article>
+          <article class="post-card">
+            <h3>Creating pixel perfect icons in Figma</h3>
+            <div class="post-meta">
+              <span>12 Feb 2020</span> | <span>Figma, Icon Design</span>
+            </div>
+            <p>
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit.
+              Exercitation veniam consequat sunt nostrud amet.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="featured-works">
+        <div class="section-header">
+          <h2>Featured works</h2>
+        </div>
+        <div class="works-list">
+          <article class="work-item">
+            <img
+              src="https://miro.medium.com/v2/resize:fit:1400/1*rQ3d_dKG7V2JhX8SrUjs6g.png"
+              alt="Designing Dashboards"
+            />
+            <div class="work-details">
+              <h3>Designing Dashboards</h3>
+              <div class="work-meta">
+                <span class="year-badge">2020</span>
+                <span class="category">Dashboard</span>
+              </div>
+              <p>
+                Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+                amet sint. Velit officia consequat duis enim velit mollit.
+                Exercitation veniam consequat sunt nostrud amet.
+              </p>
+            </div>
+          </article>
+          <article class="work-item">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQma5KArJ38YO4-iU37d82HVHUTsoO_mfIdlQ&s"
+              alt="Vibrant Portraits of 2020"
+            />
+            <div class="work-details">
+              <h3>Vibrant Portraits of 2020</h3>
+              <div class="work-meta">
+                <span class="year-badge">2018</span>
+                <span class="category">Illustration</span>
+              </div>
+              <p>
+                Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+                amet sint. Velit officia consequat duis enim velit mollit.
+                Exercitation veniam consequat sunt nostrud amet.
+              </p>
+            </div>
+          </article>
+          <article class="work-item">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/5fc02673bf71053ccb0c31e5/1606447787918-FE8JWUJIP8U4VV8E6BH5/36daysoftype_A_2019.jpg"
+              alt="36 Days of Malayalam type"
+            />
+            <div class="work-details">
+              <h3>36 Days of Malayalam type</h3>
+              <div class="work-meta">
+                <span class="year-badge">2018</span>
+                <span class="category">Typography</span>
+              </div>
+              <p>
+                Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+                amet sint. Velit officia consequat duis enim velit mollit.
+                Exercitation veniam consequat sunt nostrud amet.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="social-icons">
+        <a href="#">FB</a>
+        <a href="#">IG</a>
+        <a href="#">TW</a>
+        <a href="#">IN</a>
+      </div>
+      <p>Copyright ©2020 All rights reserved</p>
+    </footer>
+  </body>
+</html>
